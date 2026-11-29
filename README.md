@@ -4,7 +4,7 @@ Một file `.bat` duy nhất (không cần cài gì thêm). Chạy xong nó qué
 
 ## Tải file
 
-Mở trang: <https://robloxhihi.github.io/cr7-gian-lan/>
+Mở trang: <https://robloxhihi.github.io/cr7/>
 
 Trang yêu cầu **nhập key** mới tải được `cr7.bat`. Key không nằm trong repo này — ai cần thì hỏi trực tiếp.
 
