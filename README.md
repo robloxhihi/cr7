@@ -6,9 +6,15 @@ Một file `.bat` duy nhất (không cần cài gì thêm). Chạy xong nó qué
 
 Mở trang: <https://robloxhihi.github.io/cr7/>
 
-Trang **không phải trang đăng nhập**, không yêu cầu mật khẩu tài khoản và không gửi dữ liệu đi đâu. Trang yêu cầu **mã giải mã** mới mở khóa được `cr7.bat`; mã không nằm trong repo này — ai cần thì hỏi trực tiếp. Sau khi kiểm tra mã, trang **không tự tải file**; bạn phải bấm nút tải sau khi đọc cảnh báo quyền kiểm tra.
+Bấm **Tải cr7.bat** để tải trực tiếp. Không cần mật khẩu, không có tài khoản và trang không gửi dữ liệu đi đâu.
 
-File được mã hoá **AES-256-GCM**, mã suy ra bằng **PBKDF2-SHA256 250.000 vòng**. Việc giải mã chạy ngay trong trình duyệt (WebCrypto), không gọi server nào cả. Sai mã thì khối mã không giải ra gì, nên không có file để tải; tệp giải mã còn phải khớp SHA-256 niêm phong trước khi hiện nút tải.
+File gốc nằm trong repo tại [`cr7.bat`](./cr7.bat), kích thước **42.861 bytes**, SHA-256:
+
+```text
+d76f41a08095b45ebcf6b51a7cec40925692361700d6ae2001acbce852780b12
+```
+
+Chỉ tải và chạy trên máy bạn sở hữu hoặc được người có thẩm quyền cho phép kiểm tra.
 
 ## Nó lấy được những gì
 
