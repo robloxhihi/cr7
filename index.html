@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CR7 // giải mã bảng chứng</title>
-<meta name="description" content="File bat phat hien gian lan thi cu tren may tinh. Tai ve can nhap key, giai ma AES-256-GCM ngay trong trinh duyet.">
+<title>CR7 — Công cụ kiểm tra bằng chứng trên máy</title>
+<meta name="description" content="CR7 là công cụ chạy cục bộ để kiểm tra bằng chứng trên máy được phép khảo sát. Không phải trang đăng nhập, không yêu cầu mật khẩu tài khoản và không gửi dữ liệu đi đâu.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'">
 <style>
   :root{
     --void:#000; --crt:rgba(0,0,0,.34); --panel:rgba(0,0,0,.46); --line:#1e3440;
@@ -54,6 +57,10 @@
   h1{margin:0 0 6px;font-size:clamp(19px,3.4vw,27px);line-height:1.25;font-weight:700;letter-spacing:-.015em;color:#eaf5e6}
   .lede{color:var(--mut);margin:0 0 22px;max-width:60ch;font-size:14px}
   .lede b{color:var(--paper);font-weight:600}
+  .notice{margin:0 0 20px;padding:12px 14px;border:1px solid #4d6135;border-left:3px solid var(--amber);border-radius:4px;
+    background:rgba(38,29,7,.5);color:var(--paper);font-size:13px}
+  .notice b{color:var(--amber)}
+  .notice a{color:var(--phos);text-underline-offset:3px}
 
   #boot{margin:0 0 20px;padding:12px 14px;background:rgba(0,0,0,.52);border:1px solid var(--line);border-left:2px solid var(--phos-dim);
     border-radius:4px;font-size:13px;color:var(--mut);min-height:118px}
@@ -134,34 +141,36 @@
 
       <div class="mark" data-t="CR7" aria-hidden="true">CR7<em>.bat</em></div>
 
-      <p class="eyebrow">Trích xuất bằng chứng · niêm phong SHA-256</p>
-      <h1>Phát hiện gian lận thi cử trên máy tính</h1>
-      <p class="lede">Một file <b>.bat</b> quét đúng một khung giờ rồi xuất bảng chứng: lệnh đã gõ, USB đã cắm, Wi-Fi đã vào, thư mục đã sửa — kèm báo cáo Word và mã <b>SHA-256 niêm phong</b>. File nằm trong khối mã <b>AES-256-GCM</b>: sai key là giải ra rác, không có file nào cả.</p>
+      <p class="eyebrow">Công cụ cục bộ · không gửi dữ liệu</p>
+      <h1>Kiểm tra bằng chứng trên máy được phép khảo sát</h1>
+      <p class="lede">CR7 quét đúng một khung giờ rồi xuất bảng chứng: lệnh đã gõ, USB đã cắm, Wi-Fi đã vào, thư mục đã sửa — kèm báo cáo Word và mã <b>SHA-256 niêm phong</b>. Chỉ sử dụng khi bạn là chủ máy hoặc được người có thẩm quyền cho phép.</p>
+
+      <div class="notice" role="note"><b>Đây không phải trang đăng nhập.</b> Không có tài khoản, không yêu cầu mật khẩu. Mã giải mã chỉ được xử lý trong trang này và không rời khỏi thiết bị. <a href="https://github.com/robloxhihi/cr7" target="_blank" rel="noopener noreferrer">Xem mô tả công cụ trên GitHub</a>.</div>
 
       <div id="boot" role="log" aria-live="polite"></div>
 
       <div class="gate">
-        <p class="prompt"><span class="pfx">cr7@may:~$</span><span>./unlock --cipher=aes-256-gcm --kdf=pbkdf2-sha256/250000</span></p>
+        <p class="prompt"><span class="pfx">cr7@may:~$</span><span>kiem-tra-ma-truy-cap</span></p>
         <div class="field">
-          <label class="sr" for="k">Key giải mã file</label>
-          <span class="sig" aria-hidden="true">key&gt;</span>
-          <input id="k" type="password" autocomplete="off" spellcheck="false" aria-describedby="msg" placeholder="nhap key roi Enter">
-          <button id="go">Giải mã &amp; tải cr7.bat</button>
-          <button id="eye" class="ghost" aria-label="Hiện hoặc ẩn key đang gõ">hien</button>
+          <label class="sr" for="k">Mã giải mã tệp CR7</label>
+          <span class="sig" aria-hidden="true">ma&gt;</span>
+          <input id="k" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="msg" placeholder="dan ma truy cap">
+          <button id="go">Kiểm tra mã</button>
         </div>
-        <p class="hint">Enter để chạy · key không nằm trong trang này, không gửi đi đâu, chỉ dùng để suy ra khoá giải mã</p>
-        <p id="msg"></p>
+        <p class="hint">Mã không nằm trong trang này và không được gửi đi đâu; nó chỉ dùng để giải mã tệp ngay trên máy bạn.</p>
+        <p id="msg" role="status" aria-live="polite"></p>
 
         <div id="got">
-          <h3>access granted — file đã giải mã trên máy bạn</h3>
+          <h3>Mã hợp lệ — tệp đã sẵn sàng</h3>
+          <div class="notice" role="note"><b>Chưa có tệp nào được tải.</b> CR7 đọc lịch sử trình duyệt, thiết bị và dữ liệu hệ thống. Chỉ tải và chạy trên máy bạn được phép kiểm tra.</div>
           <dl class="kv">
             <dt>file</dt><dd id="fname">—</dd>
             <dt>size</dt><dd id="fsize">—</dd>
             <dt>sha256</dt><dd class="hash" id="fhash">—</dd>
           </dl>
           <div class="field">
-            <button id="dl" class="ghost">Tải lại file</button>
-            <button id="chk" class="ghost">Lệnh kiểm tra sha256</button>
+            <button id="dl" class="ghost">Tải cr7.bat về máy</button>
+            <button id="chk" class="ghost">Lệnh kiểm tra SHA-256</button>
           </div>
         </div>
       </div>
@@ -210,7 +219,7 @@
         <li>Kết quả ghi vào <code>BangChung_&lt;ngay&gt;_&lt;ten may&gt;</code> bên trong chỗ đã chọn; đường dẫn đầy đủ in ở cuối báo cáo. Chỉ đọc máy đang chạy.</li>
       </ul>
 
-      <p class="foot">Trang này <b>không gọi mạng</b>: không font ngoài, không CDN, không thống kê. Mã nguồn file nằm trong khối mã hóa, giải mã bằng WebCrypto ngay trong trình duyệt của bạn.<span class="cur"></span></p>
+      <p class="foot">Trang này <b>không gọi mạng</b>: không font ngoài, không CDN, không thống kê. Mã giải mã được xử lý bằng WebCrypto ngay trong trình duyệt; tệp chỉ được tải khi bạn bấm nút tải.<span class="cur"></span></p>
     </div>
   </div>
 </div>
@@ -272,19 +281,19 @@ const BOOT = [
   ['k', 'target cr7.bat .................. 635 dong'],
   ['k', 'kdf    pbkdf2-sha256 ............ x ' + BLOB.iters],
   ['k', 'cipher aes-256-gcm .............. ok'],
-  ['w', 'payload ......................... ARMED — doi key'],
+  ['w', 'payload ......................... encrypted — can ma truy cap'],
 ];
 function typeBoot() {
   const box = $('boot');
   const line = (cls, txt) => { const d = document.createElement('div'); d.className = 'l ' + cls; d.textContent = txt; box.appendChild(d); return d; };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    BOOT.forEach(r => line(r[0], r[1])); line('ok', 'awaiting key'); return;
+    BOOT.forEach(r => line(r[0], r[1])); line('ok', 'cho ma truy cap'); return;
   }
   let i = 0;
   (function next() {
     if (i >= BOOT.length) {
       const d = document.createElement('div'); d.className = 'l ok';
-      d.innerHTML = 'awaiting key <span class="cur"></span>'; box.appendChild(d); return;
+      d.innerHTML = 'cho ma truy cap <span class="cur"></span>'; box.appendChild(d); return;
     }
     const [cls, txt] = BOOT[i++], el = line(cls, ''), n = txt.length;
     let j = 0;
@@ -308,30 +317,35 @@ async function gunzip(u8) {
 function setMsg(text, cls) { const m = $('msg'); m.textContent = text; m.className = cls || ''; }
 
 async function unlock() {
-  const pass = $('k').value;
-  if (!pass) { setMsg('Chưa nhập key.', 'bad'); $('k').focus(); return; }
+  const code = $('k').value;
+  if (!code) { setMsg('Chưa nhập mã giải mã.', 'bad'); $('k').focus(); return; }
   $('go').disabled = true;
-  setMsg('derive-key  pbkdf2-sha256 x ' + BLOB.iters + ' ...', 'busy');
+  setMsg('Đang kiểm tra mã trên máy bạn ...', 'busy');
   try {
     const salt = b64ToBuf(BLOB.salt), iv = b64ToBuf(BLOB.iv), ct = b64ToBuf(BLOB.ct);
-    const key = await deriveKey(pass, salt);
+    const key = await deriveKey(code, salt);
     const gz = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct));
     const file = await gunzip(gz);
     const hex = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', file)))
       .map(b => b.toString(16).padStart(2, '0')).join('');
+    if (hex !== BLOB.plainSha256) throw new Error('hash');
     out = { name: BLOB.name, bytes: file, hash: hex };
     $('fname').textContent = out.name;
     $('fsize').textContent = out.bytes.length + ' bytes';
     $('fhash').textContent = out.hash;
     $('got').style.display = 'block';
-    setMsg('OK  ' + out.name + '  ' + out.bytes.length + ' bytes  ->  file dang duoc tai ve', 'ok');
-    download();
+    $('k').value = '';
+    setMsg('Mã hợp lệ. Tệp đã sẵn sàng nhưng chưa được tải. Chỉ bấm tải nếu bạn được phép kiểm tra máy này.', 'ok');
+    $('dl').focus();
   } catch (e) {
     out = null; $('got').style.display = 'none';
-    const gzipMsg = 'Trinh duyet khong ho tro giai nen gzip. Mo bang Chrome / Edge / Coc Coc / Firefox 113+.';
+    const gzipMsg = 'Trình duyệt không hỗ trợ giải nén gzip. Hãy dùng Chrome / Edge / Cốc Cốc / Firefox 113+.';
+    const hashMsg = 'Tệp giải mã không khớp mã SHA-256 niêm phong. Đã dừng, không có tệp nào được tải.';
     setMsg((e && e.message === 'gzip') ? gzipMsg
-      : 'DECRYPT FAILED — sai key, khối mã không giải ra gì, không có file để tải.\nKiểm tra lại key: phân biệt hoa/thường, không để khoảng trắng thừa.', 'bad');
-  } finally { $('go').disabled = false; $('k').focus(); }
+      : (e && e.message === 'hash') ? hashMsg
+      : 'Mã không đúng hoặc trình duyệt không giải mã được. Không có tệp nào được tải. Kiểm tra lại mã, phân biệt hoa/thường và không để khoảng trắng thừa.', 'bad');
+    $('k').focus();
+  } finally { $('go').disabled = false; }
 }
 function download() {
   if (!out) return;
@@ -349,11 +363,6 @@ function showHashCommand() {
 $('go').addEventListener('click', unlock);
 $('dl').addEventListener('click', download);
 $('chk').addEventListener('click', showHashCommand);
-$('eye').addEventListener('click', (e) => {
-  const i = $('k'), on = i.type === 'password';
-  i.type = on ? 'text' : 'password'; e.currentTarget.textContent = on ? 'an' : 'hien';
-});
-$('k').addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
 startRain(); typeBoot();
 </script>
 </body>

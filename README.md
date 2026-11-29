@@ -1,14 +1,14 @@
-# CR7 — File phát hiện gian lận thi cử trên máy tính
+# CR7 — Công cụ kiểm tra bằng chứng trên máy
 
-Một file `.bat` duy nhất (không cần cài gì thêm). Chạy xong nó quét máy và xuất **bảng chứng** kèm file Word, có mã SHA-256 niêm phong để không ai sửa được kết quả.
+Một file `.bat` duy nhất (không cần cài gì thêm). Chạy xong nó quét máy và xuất **bảng chứng** kèm file Word, có mã SHA-256 niêm phong để không ai sửa được kết quả. Chỉ sử dụng trên máy bạn sở hữu hoặc được người có thẩm quyền cho phép kiểm tra.
 
 ## Tải file
 
 Mở trang: <https://robloxhihi.github.io/cr7/>
 
-Trang yêu cầu **nhập key** mới tải được `cr7.bat`. Key không nằm trong repo này — ai cần thì hỏi trực tiếp.
+Trang **không phải trang đăng nhập**, không yêu cầu mật khẩu tài khoản và không gửi dữ liệu đi đâu. Trang yêu cầu **mã giải mã** mới mở khóa được `cr7.bat`; mã không nằm trong repo này — ai cần thì hỏi trực tiếp. Sau khi kiểm tra mã, trang **không tự tải file**; bạn phải bấm nút tải sau khi đọc cảnh báo quyền kiểm tra.
 
-File được mã hoá **AES-256-GCM**, key suy ra bằng **PBKDF2-SHA256 250.000 vòng**. Việc giải mã chạy ngay trong trình duyệt (WebCrypto), không gọi server nào cả. Sai key thì khối mã không giải ra gì, nên không có file để tải — không có kiểu "ẩn nút tải" qua mặt nhau được.
+File được mã hoá **AES-256-GCM**, mã suy ra bằng **PBKDF2-SHA256 250.000 vòng**. Việc giải mã chạy ngay trong trình duyệt (WebCrypto), không gọi server nào cả. Sai mã thì khối mã không giải ra gì, nên không có file để tải; tệp giải mã còn phải khớp SHA-256 niêm phong trước khi hiện nút tải.
 
 ## Nó lấy được những gì
 
